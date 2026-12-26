@@ -1,0 +1,14 @@
+services:
+  server:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: "${SECRET_KEY:?SECRET_KEY must be set}"
+      DATABASE_URL: "sqlite:////data/acmtool.db"
+    volumes:
+      - server_data:/data
+    restart: unless-stopped
+
+volumes:
+  server_data:
