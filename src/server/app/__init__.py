@@ -5,7 +5,7 @@ from flask import Flask
 from . import models  # noqa: F401  导入模型以注册元数据，供迁移使用
 from .config import Config
 from .extensions import db, jwt, migrate
-from .routes import activity_bp, auth_bp, hello_bp, important_dates_bp
+from .routes import activity_bp, auth_bp, hello_bp, important_dates_bp, llm_bp
 
 
 def create_app(config: dict[str, object] | None = None) -> Flask:
@@ -26,5 +26,6 @@ def create_app(config: dict[str, object] | None = None) -> Flask:
     app.register_blueprint(auth_bp)
     app.register_blueprint(activity_bp)
     app.register_blueprint(important_dates_bp)
+    app.register_blueprint(llm_bp)
 
     return app

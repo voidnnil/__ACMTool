@@ -13,6 +13,7 @@ class User(db.Model):
     atcoder_handle = db.Column(db.String(64), nullable=True)
     heatmap_low_color = db.Column(db.String(7), nullable=True)
     heatmap_high_color = db.Column(db.String(7), nullable=True)
+    deepseek_api_key = db.Column(db.String(255), nullable=True)
 
     def set_password(self, password: str) -> None:
         self.password_hash = generate_password_hash(password)
