@@ -1,6 +1,7 @@
 """DeepSeek Chat Completions 客户端与工具调用循环。"""
 
 import json
+import os
 from datetime import datetime
 
 import requests
@@ -8,7 +9,10 @@ import requests
 from . import llm_tools
 from .activity import SHANGHAI_TZ
 
-DEEPSEEK_CHAT_URL = "https://api.deepseek.com/chat/completions"
+DEEPSEEK_CHAT_URL = (
+    os.getenv("DEEPSEEK_CHAT_URL")
+    or "https://api.deepseek.com/chat/completions"
+)
 DEEPSEEK_MODEL = "deepseek-flash"
 DEEPSEEK_REQUEST_TIMEOUT_SECONDS = 60
 DEEPSEEK_MAX_TOKENS = 2048
