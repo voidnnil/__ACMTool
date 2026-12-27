@@ -1,4 +1,4 @@
-# asgmt2-ACMTool
+# ACMTool
 
 面向 ACMer/OIer 的做题与网赛日志统计工具：通过日历热力图展示近期洛谷做题和 AtCoder 参赛情况，管理重要日期和自定义配色，并提供接入 DeepSeek 官方 API 的 AI 助手。
 
