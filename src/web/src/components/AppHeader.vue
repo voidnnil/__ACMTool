@@ -21,6 +21,7 @@ function handleLogout(): void {
 
       <nav class="site-nav" aria-label="主导航">
         <RouterLink class="site-nav__link" :to="{ name: 'home' }">首页</RouterLink>
+        <RouterLink class="site-nav__link" :to="{ name: 'settings' }">配置</RouterLink>
         <button class="site-nav__logout" type="button" @click="handleLogout">退出登录</button>
       </nav>
     </div>

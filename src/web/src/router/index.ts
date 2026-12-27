@@ -5,6 +5,7 @@ import {
 } from 'vue-router'
 import LoginView from '@/views/LoginView.vue'
 import HomeView from '@/views/HomeView.vue'
+import SettingsView from '@/views/SettingsView.vue'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@/stores/auth'
 
@@ -25,6 +26,12 @@ const routes: RouteRecordRaw[] = [
     path: '/login',
     name: 'login',
     component: LoginView,
+  },
+  {
+    path: '/settings',
+    name: 'settings',
+    component: SettingsView,
+    meta: { requiresAuth: true },
   },
   {
     path: '/:pathMatch(.*)*',
