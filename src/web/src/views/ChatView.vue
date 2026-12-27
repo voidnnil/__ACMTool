@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import MarkdownContent from '@/components/MarkdownContent.vue'
 import { getApiErrorMessage } from '@/services/http'
 import { llmApi, type ChatMessage } from '@/services/llm'
 import { isUnauthorizedApiError } from '@/utils/apiError'
@@ -347,7 +348,11 @@ onBeforeUnmount(() => {
               {{ message.role === 'user' ? '你' : 'AI 助手' }}
             </span>
             <div class="chat-message__bubble">
-              <p class="chat-message__content">{{ message.content }}</p>
+              <MarkdownContent
+                v-if="message.role === 'assistant'"
+                :content="message.content"
+              />
+              <p v-else class="chat-message__content">{{ message.content }}</p>
             </div>
           </li>
         </ul>
