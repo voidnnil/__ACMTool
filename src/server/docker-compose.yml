@@ -15,5 +15,18 @@ services:
       - "flask --app app db upgrade && gunicorn --bind 0.0.0.0:8000 wsgi:app"
     restart: unless-stopped
 
+  scheduler:
+    build: .
+    environment:
+      SECRET_KEY: "${SECRET_KEY:?SECRET_KEY must be set}"
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:-}"
+      DATABASE_URL: "sqlite:////data/acmtool.db"
+    volumes:
+      - server_data:/data
+    command: ["python", "scripts/run_scheduler.py"]
+    depends_on:
+      - server
+    restart: unless-stopped
+
 volumes:
   server_data:
