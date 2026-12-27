@@ -1,3 +1,4 @@
+import os
 import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -10,7 +11,7 @@ from ..models.activity import CONTEST_SERIES_KEYS
 from .errors import ActivityCrawlError
 
 ATCODER_HISTORY_URL = "https://atcoder.jp/users/{handle}/history?contestType=algo"
-ATCODER_CONTESTS_URL = "https://atcoder.jp/contests/"
+ATCODER_CONTESTS_URL = os.getenv("ATCODER_CONTESTS_URL") or "https://atcoder.jp/contests/"
 ATCODER_REQUEST_TIMEOUT_SECONDS = 25
 ATCODER_DATE_FORMAT = "%Y-%m-%d %H:%M:%S%z"
 _CONCOURSE_HREF_PATTERN = re.compile(r"/contests/(abc|arc|agc)([0-9]+)/?")
