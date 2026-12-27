@@ -11,6 +11,8 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     luogu_uid = db.Column(db.String(32), nullable=True)
     atcoder_handle = db.Column(db.String(64), nullable=True)
+    heatmap_low_color = db.Column(db.String(7), nullable=True)
+    heatmap_high_color = db.Column(db.String(7), nullable=True)
 
     def set_password(self, password: str) -> None:
         self.password_hash = generate_password_hash(password)
