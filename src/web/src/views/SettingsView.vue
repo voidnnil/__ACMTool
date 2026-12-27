@@ -4,6 +4,7 @@ import { useAuthStore } from '@/stores/auth'
 import { authApi } from '@/services/auth'
 import { getApiErrorMessage } from '@/services/http'
 import AccountSettings from '@/components/AccountSettings.vue'
+import HeatmapColorSettings from '@/components/HeatmapColorSettings.vue'
 
 const authStore = useAuthStore()
 
@@ -216,5 +217,6 @@ async function handlePasswordSubmit(): Promise<void> {
     </section>
 
     <AccountSettings />
+    <HeatmapColorSettings />
   </div>
 </template>
