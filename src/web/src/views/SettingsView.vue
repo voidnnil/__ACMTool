@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { authApi } from '@/services/auth'
 import { getApiErrorMessage } from '@/services/http'
+import AccountSettings from '@/components/AccountSettings.vue'
 
 const authStore = useAuthStore()
 
@@ -213,5 +214,7 @@ async function handlePasswordSubmit(): Promise<void> {
         </div>
       </form>
     </section>
+
+    <AccountSettings />
   </div>
 </template>

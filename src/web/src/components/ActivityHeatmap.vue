@@ -22,6 +22,8 @@ const HEATMAP_LEVELS = [0, 1, 2, 3, 4] as const
 // 周一至周日；仅标注周一、周三、周五，避免窄列中文字拥挤。
 const WEEKDAY_LABELS = ['一', '', '三', '', '五', '', ''] as const
 const SKELETON_WEEK_COUNT = 27
+const MAX_CELL_SIZE_PX = 28
+const MAX_CELL_GAP_PX = 5
 const TOOLTIP_GAP_PX = 2
 const VIEWPORT_PADDING_PX = 8
 
@@ -49,6 +51,17 @@ const grid = computed(() => {
 const rangeLabel = computed(() =>
   data.value ? formatChineseRange(data.value.from, data.value.to) : '',
 )
+
+const weekCount = computed(() => grid.value?.weeks.length ?? SKELETON_WEEK_COUNT)
+const heatmapLayoutStyle = computed(() => {
+  const maxGridWidth =
+    weekCount.value * MAX_CELL_SIZE_PX +
+    Math.max(0, weekCount.value - 1) * MAX_CELL_GAP_PX
+  return {
+    '--heatmap-week-count': String(weekCount.value),
+    '--heatmap-grid-max-width': `${maxGridWidth}px`,
+  }
+})
 
 const isEmpty = computed(() => (data.value ? data.value.days.length === 0 : false))
 
@@ -221,6 +234,7 @@ onBeforeUnmount(() => {
     class="card activity-heatmap"
     data-testid="activity-heatmap"
     aria-labelledby="activity-heatmap-title"
+    :style="heatmapLayoutStyle"
   >
     <header class="activity-heatmap__header">
       <div>
@@ -435,9 +449,10 @@ onBeforeUnmount(() => {
   --heatmap-level-3: #3b82f6;
   --heatmap-level-4: #1d4ed8;
   --heatmap-cell-size: 28px;
-  --heatmap-cell-gap: 5px;
+  --heatmap-cell-gap: clamp(1px, 0.5vw, 5px);
   --heatmap-legend-size: 16px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   min-width: 0;
 }
@@ -490,6 +505,8 @@ onBeforeUnmount(() => {
   align-items: flex-start;
   gap: 8px;
   min-width: 0;
+  container-name: heatmap;
+  container-type: inline-size;
 }
 
 .activity-heatmap__y-axis {
@@ -518,22 +535,23 @@ onBeforeUnmount(() => {
 .activity-heatmap__scroll {
   flex: 1 1 auto;
   min-width: 0;
-  overflow-x: auto;
-  padding-bottom: 4px;
 }
 
 .activity-heatmap__canvas {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: max-content;
+  width: 100%;
+  max-width: calc(var(--heatmap-grid-max-width, 886px) + 16px);
   padding-right: 16px;
 }
 
 .activity-heatmap__months {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--heatmap-cell-size);
+  grid-template-columns: repeat(
+    var(--heatmap-week-count, 27),
+    minmax(0, 1fr)
+  );
   column-gap: var(--heatmap-cell-gap);
   height: 22px;
   color: var(--color-text-muted);
@@ -547,20 +565,27 @@ onBeforeUnmount(() => {
 }
 
 .activity-heatmap__weeks {
-  display: flex;
-  gap: var(--heatmap-cell-gap);
+  display: grid;
+  grid-template-columns: repeat(
+    var(--heatmap-week-count, 27),
+    minmax(0, 1fr)
+  );
+  column-gap: var(--heatmap-cell-gap);
+  width: 100%;
 }
 
 .activity-heatmap__week {
   display: grid;
-  grid-template-rows: repeat(7, var(--heatmap-cell-size));
+  grid-template-columns: minmax(0, 1fr);
   row-gap: var(--heatmap-cell-gap);
+  min-width: 0;
 }
 
 .activity-heatmap__cell {
   display: block;
-  width: var(--heatmap-cell-size);
-  height: var(--heatmap-cell-size);
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   border-radius: 4px;
@@ -617,14 +642,20 @@ onBeforeUnmount(() => {
 
 .activity-heatmap__skeleton {
   display: grid;
-  grid-template-columns: repeat(27, var(--heatmap-cell-size));
-  grid-auto-rows: var(--heatmap-cell-size);
+  grid-template-columns: repeat(
+    var(--heatmap-week-count, 27),
+    minmax(0, 1fr)
+  );
   gap: var(--heatmap-cell-gap);
-  width: max-content;
+  width: 100%;
+  max-width: var(--heatmap-grid-max-width, 886px);
 }
 
 .activity-heatmap__skeleton-cell {
   display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 4px;
   background-color: var(--color-border);
   animation: activity-heatmap-pulse 1.4s ease-in-out infinite;
@@ -871,6 +902,19 @@ onBeforeUnmount(() => {
 .activity-tooltip__empty {
   margin: 8px 0 0;
   color: var(--color-text-muted);
+}
+
+@container heatmap (max-width: 927.98px) {
+  .activity-heatmap__canvas {
+    max-width: var(--heatmap-grid-max-width, 886px);
+    padding-right: 0;
+  }
+}
+
+@container heatmap (max-width: 911.98px) {
+  .activity-heatmap__y-axis {
+    display: none;
+  }
 }
 
 @keyframes activity-heatmap-pulse {

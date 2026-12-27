@@ -12,6 +12,7 @@ DIFFICULTY_KEYS = (
     "black",
 )
 CONTEST_SERIES_KEYS = ("abc", "arc", "agc")
+SYNC_PROVIDER_KEYS = ("luogu", "atcoder")
 
 
 def _in_constraint(column_name: str, allowed_values: tuple[str, ...]) -> str:
@@ -43,6 +44,48 @@ class LuoguPassedProblem(db.Model):
     problem_id = db.Column(db.String(64), nullable=False)
     difficulty_key = db.Column(db.String(16), nullable=False)
     first_passed_at = db.Column(db.DateTime(), nullable=False)
+
+
+class LuoguPracticeSnapshot(db.Model):
+    __tablename__ = "luogu_practice_snapshots"
+    __table_args__ = (
+        db.UniqueConstraint(
+            "user_id",
+            "problem_id",
+            name="uq_luogu_practice_snapshots_user_id_problem_id",
+        ),
+        db.CheckConstraint(
+            _in_constraint("difficulty_key", DIFFICULTY_KEYS),
+            name="ck_luogu_practice_snapshots_difficulty_key",
+        ),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    problem_id = db.Column(db.String(64), nullable=False)
+    difficulty_key = db.Column(db.String(16), nullable=False)
+    first_seen_at = db.Column(db.DateTime(), nullable=False)
+
+
+class ActivitySyncState(db.Model):
+    __tablename__ = "activity_sync_states"
+    __table_args__ = (
+        db.UniqueConstraint(
+            "user_id",
+            "provider",
+            name="uq_activity_sync_states_user_id_provider",
+        ),
+        db.CheckConstraint(
+            _in_constraint("provider", SYNC_PROVIDER_KEYS),
+            name="ck_activity_sync_states_provider",
+        ),
+    )
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id"), nullable=False)
+    provider = db.Column(db.String(16), nullable=False)
+    account = db.Column(db.String(64), nullable=False)
+    last_synced_at = db.Column(db.DateTime(), nullable=False)
 
 
 class AtCoderContestParticipation(db.Model):
