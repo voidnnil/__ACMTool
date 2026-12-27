@@ -1,0 +1,29 @@
+from flask import Blueprint, jsonify, request
+from flask_jwt_extended import jwt_required
+from sqlalchemy.exc import OperationalError
+
+from ..extensions import db
+from ..services.activity import get_activity_heatmap
+from .auth import _current_user_or_error
+
+activity_bp = Blueprint("activity", __name__, url_prefix="/api/activity")
+
+
+@activity_bp.get("/heatmap")
+@jwt_required()
+def get_heatmap():
+    user, error = _current_user_or_error()
+    if error is not None:
+        return error
+
+    try:
+        payload = get_activity_heatmap(
+            user.id, request.args.get("from"), request.args.get("to")
+        )
+    except ValueError as error:
+        return jsonify(message=str(error)), 400
+    except OperationalError:
+        db.session.rollback()
+        return jsonify(message="数据库尚未初始化，请先运行数据库迁移"), 503
+
+    return jsonify(payload), 200
