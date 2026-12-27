@@ -8,6 +8,7 @@ from ..services.activity_accounts import (
     get_activity_accounts,
     update_activity_accounts,
 )
+from ..services.heatmap_colors import get_heatmap_colors, update_heatmap_colors
 from .auth import _current_user_or_error
 
 activity_bp = Blueprint("activity", __name__, url_prefix="/api/activity")
@@ -31,6 +32,33 @@ def get_heatmap():
         return jsonify(message="数据库尚未初始化，请先运行数据库迁移"), 503
 
     return jsonify(payload), 200
+
+
+@activity_bp.get("/colors")
+@jwt_required()
+def get_colors():
+    user, error = _current_user_or_error()
+    if error is not None:
+        return error
+    return jsonify(get_heatmap_colors(user)), 200
+
+
+@activity_bp.patch("/colors")
+@jwt_required()
+def patch_colors():
+    user, error = _current_user_or_error()
+    if error is not None:
+        return error
+
+    try:
+        colors = update_heatmap_colors(user, request.get_json(silent=True))
+    except ValueError as error:
+        return jsonify(message=str(error)), 400
+    except OperationalError:
+        db.session.rollback()
+        return jsonify(message="数据库尚未初始化，请先运行数据库迁移"), 503
+
+    return jsonify(colors), 200
 
 
 @activity_bp.get("/accounts")
