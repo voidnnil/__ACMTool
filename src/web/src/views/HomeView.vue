@@ -1,29 +1,30 @@
 <script setup lang="ts">
 import { useAuthStore } from '@/stores/auth'
+import ActivityHeatmap from '@/components/ActivityHeatmap.vue'
 
 const authStore = useAuthStore()
 </script>
 
 <template>
-  <section class="card home-card" aria-labelledby="home-username-label">
-    <p id="home-username-label" class="home-card__label">当前用户名</p>
-    <h1 class="home-card__username">{{ authStore.username }}</h1>
-  </section>
+  <div class="page-stack">
+    <header class="home-greeting">
+      <h1 class="home-greeting__text">Hi, {{ authStore.username }}</h1>
+    </header>
+
+    <ActivityHeatmap />
+  </div>
 </template>
 
 <style scoped>
-.home-card__label {
-  margin: 0 0 10px;
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+.home-greeting {
+  padding: 4px 4px 0;
 }
 
-.home-card__username {
+.home-greeting__text {
   margin: 0;
-  font-size: clamp(1.9rem, 5vw, 2.75rem);
-  line-height: 1.2;
+  font-size: clamp(1.85rem, 4vw, 2.6rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 }
 </style>
