@@ -6,6 +6,7 @@ import {
 import LoginView from '@/views/LoginView.vue'
 import HomeView from '@/views/HomeView.vue'
 import SettingsView from '@/views/SettingsView.vue'
+import ChatView from '@/views/ChatView.vue'
 import { pinia } from '@/stores'
 import { useAuthStore } from '@/stores/auth'
 
@@ -31,6 +32,12 @@ const routes: RouteRecordRaw[] = [
     path: '/settings',
     name: 'settings',
     component: SettingsView,
+    meta: { requiresAuth: true },
+  },
+  {
+    path: '/chat',
+    name: 'chat',
+    component: ChatView,
     meta: { requiresAuth: true },
   },
   {

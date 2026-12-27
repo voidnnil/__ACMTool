@@ -21,6 +21,7 @@ function handleLogout(): void {
 
       <nav class="site-nav" aria-label="主导航">
         <RouterLink class="site-nav__link" :to="{ name: 'home' }">首页</RouterLink>
+        <RouterLink class="site-nav__link" :to="{ name: 'chat' }">AI 助手</RouterLink>
         <RouterLink class="site-nav__link" :to="{ name: 'settings' }">配置</RouterLink>
         <button class="site-nav__logout" type="button" @click="handleLogout">退出登录</button>
       </nav>
@@ -117,31 +118,63 @@ function handleLogout(): void {
 
 @media (max-width: 560px) {
   .site-header__inner {
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 4px 8px;
     min-height: 58px;
-    padding: 0 14px;
+    padding: 6px 12px;
   }
 
   .site-brand {
-    gap: 8px;
-    font-size: 0.95rem;
+    flex: 0 0 auto;
+    gap: 6px;
+    font-size: 0.92rem;
   }
 
   .site-brand__mark {
-    width: 26px;
-    height: 26px;
-    border-radius: 8px;
-    font-size: 0.82rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    font-size: 0.8rem;
   }
 
   .site-nav {
-    gap: 2px;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .site-nav__link,
   .site-nav__logout {
-    padding: 7px 8px;
+    padding: 7px 6px;
+    font-size: 0.86rem;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .site-header__inner {
+    gap: 3px 6px;
+    padding: 6px 10px;
+  }
+
+  .site-brand {
+    gap: 5px;
     font-size: 0.88rem;
+  }
+
+  .site-brand__mark {
+    width: 22px;
+    height: 22px;
+    font-size: 0.76rem;
+  }
+
+  .site-nav__link,
+  .site-nav__logout {
+    padding: 6px 4px;
+    font-size: 0.82rem;
   }
 }
 </style>
