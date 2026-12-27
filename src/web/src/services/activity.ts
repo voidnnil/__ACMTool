@@ -47,9 +47,24 @@ export interface ActivityHeatmapParams {
   to?: string
 }
 
+export interface ActivityAccounts {
+  luogu_uid: string | null
+  atcoder_handle: string | null
+}
+
 export const activityApi = {
   async getHeatmap(params?: ActivityHeatmapParams): Promise<ActivityHeatmapResponse> {
     const { data } = await http.get<ActivityHeatmapResponse>('/activity/heatmap', { params })
+    return data
+  },
+
+  async getAccounts(): Promise<ActivityAccounts> {
+    const { data } = await http.get<ActivityAccounts>('/activity/accounts')
+    return data
+  },
+
+  async updateAccounts(payload: ActivityAccounts): Promise<ActivityAccounts> {
+    const { data } = await http.patch<ActivityAccounts>('/activity/accounts', payload)
     return data
   },
 }
